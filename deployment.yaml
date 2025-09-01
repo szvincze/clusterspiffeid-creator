@@ -16,5 +16,6 @@ spec:
       serviceAccountName: cr-creator
       containers:
         - name: cr-creator
-          image: quay.io/szvincze/clusterspiffeid-creator:latest
+          image: localhost:5001/clusterspiffeid-creator:07
+#          image: quay.io/szvincze/clusterspiffeid-creator:latest
           imagePullPolicy: IfNotPresent

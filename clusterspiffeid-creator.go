@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"log"
+	"strings"
 
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
@@ -57,6 +58,10 @@ func main() {
 		metav1.CreateOptions{},
 	)
 	if err != nil {
+		if strings.Contains(err.Error(), "already exists") {
+			log.Printf("ClusterSPIFFEID 'nsm-workloads' already exists, skipping creation.\n")
+			return
+		}
 		log.Fatalf("Error: %v", err)
 	}
 	log.Printf("ClusterSPIFFEID created: %s\n", result.GetName())
